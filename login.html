@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RYTHM - Your Music Journey Starts Here</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            overflow: hidden;
+        }
+        
+        .music-bg {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.05);
+            font-size: 5rem;
+            z-index: 0;
+            animation: float 15s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        .music-note {
+            animation: floatNote 3s ease-in-out infinite;
+        }
+        
+        @keyframes floatNote {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        .form-container {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .input-field {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .toggle-form {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .toggle-form::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4f46e5;
+            transition: width 0.3s ease;
+        }
+        
+        .toggle-form.active::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Background music symbols -->
+    <div class="music-bg" style="top: 10%; left: 5%;">♫</div>
+    <div class="music-bg" style="top: 30%; left: 80%; animation-delay: 2s;">♪</div>
+    <div class="music-bg" style="top: 70%; left: 15%; animation-delay: 4s;">♩</div>
+    <div class="music-bg" style="top: 20%; left: 60%; animation-delay: 6s;">♬</div>
+    <div class="music-bg" style="top: 80%; left: 70%; animation-delay: 8s;">♭</div>
+    <div class="music-bg" style="top: 50%; left: 30%; animation-delay: 10s;">♮</div>
+    <div class="music-bg" style="top: 60%; left: 85%; animation-delay: 12s;">♯</div>
+    
+    <div class="form-container w-full max-w-md p-8 relative overflow-hidden">
+        <!-- Music notes decoration -->
+        <div class="music-note absolute -top-6 -left-6 text-purple-400 text-3xl opacity-70">
+            <i class="fas fa-music"></i>
+        </div>
+        <div class="music-note absolute -bottom-6 -right-6 text-pink-400 text-3xl opacity-70">
+            <i class="fas fa-music"></i>
+        </div>
+        <div class="music-note absolute top-1/2 -right-10 text-blue-400 text-4xl opacity-50">
+            <i class="fas fa-music"></i>
+        </div>
+        
+        <!-- Logo -->
+        <div class="flex flex-col items-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2">RYTHM</h1>
+            <p class="text-gray-300">Your music journey starts here</p>
+        </div>
+        
+        <!-- Form Toggle -->
+        <div class="flex justify-center space-x-8 mb-8">
+            <button id="login-toggle" class="toggle-form active text-white text-lg font-medium focus:outline-none">Login</button>
+            <button id="signup-toggle" class="toggle-form text-gray-400 text-lg font-medium focus:outline-none">Sign Up</button>
+        </div>
+        
+        <!-- Error message container -->
+        <div id="error-message" class="hidden mb-4 p-3 bg-red-500/20 text-red-300 rounded-lg text-sm"></div>
+        
+        <!-- Login Form -->
+        <form id="login-form" class="space-y-6" action="login.php" method="POST">
+            <div>
+                <label for="login-email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                <input type="email" id="login-email" name="email" class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your email" required>
+            </div>
+            <div>
+                <label for="login-password" class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                <input type="password" id="login-password" name="password" class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your password" required>
+            </div>
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <input id="remember-me" type="checkbox" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded">
+                    <label for="remember-me" class="ml-2 block text-sm text-gray-300">Remember me</label>
+                </div>
+                <a href="#" class="text-sm text-purple-400 hover:text-purple-300">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">Login</button>
+        </form>
+        
+        <!-- Signup Form -->
+        <form id="signup-form" class="space-y-6 hidden" action="signup.php" method="POST">
+            <div>
+                <label for="signup-name" class="block text-sm font-medium text-gray-300 mb-1">Full Name</label>
+                <input type="text" id="signup-name" name="name" class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your full name" required>
+            </div>
+            <div>
+                <label for="signup-email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                <input type="email" id="signup-email" name="email" class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your email" required>
+            </div>
+            <div>
+                <label for="signup-password" class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                <input type="password" id="signup-password" name="password" class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Create a password" required>
+                <p class="text-xs text-gray-400 mt-1">Minimum 8 characters</p>
+            </div>
+            <div>
+                <label for="signup-confirm-password" class="block text-sm font-medium text-gray-300 mb-1">Confirm Password</label>
+                <input type="password" id="signup-confirm-password" name="confirm-password" class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Confirm your password" required>
+            </div>
+            <div class="flex items-center">
+                <input id="terms" type="checkbox" name="terms" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded" required>
+                <label for="terms" class="ml-2 block text-sm text-gray-300">
+                    I agree to the <a href="#" class="text-purple-400 hover:text-purple-300">Terms of Service</a> and <a href="#" class="text-purple-400 hover:text-purple-300">Privacy Policy</a>
+                </label>
+            </div>
+            <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">Create Account</button>
+        </form>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Form toggle functionality
+        const loginToggle = document.getElementById('login-toggle');
+        const signupToggle = document.getElementById('signup-toggle');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const errorMessage = document.getElementById('error-message');
+
+        // Toggle between forms
+        const toggleForms = (showLogin) => {
+            if (showLogin) {
+                loginToggle.classList.add('active', 'text-white');
+                loginToggle.classList.remove('text-gray-400');
+                signupToggle.classList.remove('active', 'text-white');
+                signupToggle.classList.add('text-gray-400');
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                signupToggle.classList.add('active', 'text-white');
+                signupToggle.classList.remove('text-gray-400');
+                loginToggle.classList.remove('active', 'text-white');
+                loginToggle.classList.add('text-gray-400');
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+            errorMessage.classList.add('hidden');
+        };
+
+        loginToggle.addEventListener('click', () => toggleForms(true));
+        signupToggle.addEventListener('click', () => toggleForms(false));
+
+        // Show error message
+        const showError = (message) => {
+            errorMessage.textContent = message;
+            errorMessage.classList.remove('hidden');
+        };
+
+        // Handle form submissions
+        const handleFormSubmit = async (form, url) => {
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    window.location.href = 'index.html'; // <-- This line redirects to index.html after successful login
+                } else {
+                    showError(result.message || 'An error occurred. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Network error. Please try again later.');
+            }
+        };
+
+        // Login form submission
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleFormSubmit(loginForm, 'login.php');
+        });
+
+        // Signup form submission
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                showError('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showError('Password must be at least 8 characters');
+                return;
+            }
+            
+            if (!document.getElementById('terms').checked) {
+                showError('You must agree to the terms and conditions');
+                return;
+            }
+            
+            await handleFormSubmit(signupForm, 'signup.php');
+        });
+    });
+    </script>
+</body>
+</html>

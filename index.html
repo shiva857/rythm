@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rythm - Music Streaming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-black text-white h-screen flex flex-col overflow-hidden">
+    <!-- Main Container -->
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar -->
+        <div class="w-64 bg-black flex flex-col border-r border-gray-800 h-full overflow-y-auto sidebar">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold text-white">Rythm</h1>
+            </div>
+            <div class="px-6 py-4">
+                <ul class="space-y-4">
+                    <li>
+                        <a href="#" class="flex items-center text-green-500 hover:text-green-400 transition active-nav-item" id="homeNav">
+                            <i class="fas fa-home mr-4"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center text-gray-400 hover:text-white transition" id="searchNav">
+                            <i class="fas fa-search mr-4"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center text-gray-400 hover:text-white transition" id="libraryNav">
+                            <i class="fas fa-book mr-4"></i>
+                            <span>Your Library</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="px-6 py-4 mt-6">
+                <h3 class="text-gray-400 uppercase text-xs font-semibold mb-4">Playlists</h3>
+                <ul class="space-y-3" id="playlistContainer">
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-white transition playlist-item" data-playlist-id="create">Create Playlist</a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-white transition playlist-item" data-playlist-id="liked">Liked Songs</a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-white transition playlist-item" data-playlist-id="top">Your Top Songs</a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-white transition playlist-item" data-playlist-id="recent">Recently Played</a>
+                    </li>
+                    <li>
+                        <a href="#" class="text-gray-400 hover:text-white transition playlist-item" data-playlist-id="discover">Discover Weekly</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto">
+            <!-- Header -->
+            <header class="bg-gradient-to-b from-gray-900 to-black p-6 blur-bg sticky top-0 z-10">
+                <div class="flex justify-between items-center">
+                    <div class="flex space-x-4">
+                        <button class="bg-black bg-opacity-40 rounded-full p-1 hover:bg-opacity-60 transition" id="navBack">
+                            <i class="fas fa-chevron-left text-white text-xl"></i>
+                        </button>
+                        <button class="bg-black bg-opacity-40 rounded-full p-1 hover:bg-opacity-60 transition" id="navForward">
+                            <i class="fas fa-chevron-right text-white text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        
+                        <div class="flex items-center bg-black bg-opacity-70 rounded-full p-1 pr-3 cursor-pointer hover:bg-opacity-100 transition" id="profileBtn">
+                            <div class="w-6 h-6 rounded-full bg-purple-500 mr-2 flex items-center justify-center text-white font-bold" id="profileAvatar">P</div>
+                            <span class="text-sm" id="profileName">Profile</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="p-6" id="mainContent">
+                <!-- Default Home Content -->
+                <div id="homeContent">
+                    <!-- Recently Played -->
+                    <section class="mb-8" id="recentlyPlayed">
+                        <h2 class="text-2xl font-bold mb-6">Recently Played</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                            <!-- Playlist Card 1 -->
+                            <a href="playlist.html?playlist_id=1" class="playlist-card">
+                                <div class="relative mb-4">
+                                    <img src="https://i.pinimg.com/736x/35/9a/62/359a6278217b3407b1296cafc763716b.jpg" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Today's Top Hits</h3>
+                                <p class="text-gray-400 text-sm mt-1">The most popular songs right now</p>
+                            </a>
+
+                            <!-- Playlist Card 2 -->
+                            <a href="playlist.html?playlist_id=2" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://cdn.myportfolio.com/1fabf4ed77f805d754b14c5b7b6b7fb1/08196ebf3a4ad86ddbd1057860ae28c9caae76ca0f80fb65e035d8696cc58e354b3de0fde9bbfb6b_rw_1200.jpg?h=5e43ffa86778caa3e87507b8eb4338fd" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">RapCaviar</h3>
+                                <p class="text-gray-400 text-sm mt-1">New music from Drake, Kendrick Lamar and more</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="rapcaviar">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 3 -->
+                            <a href="playlist.html?playlist_id=3" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://assets-metrostyle.abs-cbn.com/prod/metro.style/media/assets/li-music-decade.jpg?ext=.jpg" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">All Out 2010s</h3>
+                                <p class="text-gray-400 text-sm mt-1">The biggest songs of the 2010s</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="2010s">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 4 -->
+                            <a href="playlist.html?playlist_id=4" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://th.bing.com/th/id/OIP.je6G4f-T1X5bJ7UAQEumYAHaEK?w=322&h=181&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Rock Classics</h3>
+                                <p class="text-gray-400 text-sm mt-1">Rock legends & epic songs</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="rock">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 5 -->
+                            <a href="playlist.html?playlist_id=5" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://th.bing.com/th/id/OIP.TDQm3jqRUFp0okLrNx60VgHaHa?w=163&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Chill Hits</h3>
+                                <p class="text-gray-400 text-sm mt-1">Kick back to the best new and recent chill hits</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="chill">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Made For You -->
+                    <section class="mb-8" id="madeForYou">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold">Made For You</h2>
+                            <a href="#" class="text-sm text-gray-400 hover:underline" id="showAllMadeForYou">Show all</a>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                            <!-- Playlist Card 1 -->
+                            <a href="playlist.html?playlist_id=6" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://th.bing.com/th/id/OIP.QS8nmqGC7vqT4jJVYuOeuAHaHa?w=176&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Daily Mix 1</h3>
+                                <p class="text-gray-400 text-sm mt-1">Made for you based on your listening history</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="mix1">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 2 -->
+                            <a href="playlist.html?playlist_id=7" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://th.bing.com/th/id/OIP.vcfEIkfgMiN_01C9Sip11wHaHa?w=169&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Daily Mix 2</h3>
+                                <p class="text-gray-400 text-sm mt-1">Made for you based on your listening history</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="mix2">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 3 -->
+                            <a href="playlist.html?playlist_id=8" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://th.bing.com/th/id/OIP.oq1vQN8QnYnvN84C5sn34QAAAA?w=168&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Discover Weekly</h3>
+                                <p class="text-gray-400 text-sm mt-1">Your weekly mixtape of fresh music</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="discover">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 4 -->
+                            <a href="playlist.html?playlist_id=9" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://th.bing.com/th/id/OIP.0uEm_Za7xazjgIFJXBxcWAHaHa?w=172&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Release Radar</h3>
+                                <p class="text-gray-400 text-sm mt-1">Catch all the latest music from artists you follow</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="radar">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 5 -->
+                            <a href="playlist.html?playlist_id=10" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://th.bing.com/th/id/OIP.-IlxwndfwhdfBP_4hfEPmwAAAA?w=172&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Time Capsule</h3>
+                                <p class="text-gray-400 text-sm mt-1">We made you a personalized playlist with your favorites from the past</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="capsule">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Your Top Mixes -->
+                    <section class="mb-8" id="topMixes">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold">Your Top Mixes</h2>
+                            <a href="#" class="text-sm text-gray-400 hover:underline" id="showAllTopMixes">Show all</a>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                            <!-- Playlist Card 1 -->
+                            <a href="playlist.html?playlist_id=11" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://as2.ftcdn.net/jpg/03/00/28/37/1000_F_300283730_UHlDeZ61V34AUyqTD5MUwRO2lpFnHL0c.jpg" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Top Mix: Pop</h3>
+                                <p class="text-gray-400 text-sm mt-1">Your favorite pop hits</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="pop">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 2 -->
+                            <a href="playlist.html?playlist_id=12" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://th.bing.com/th/id/OIP.K5EpQot9XNIjMwoZR_l5FQHaHa?w=187&h=187&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Top Mix: Hip-Hop</h3>
+                                <p class="text-gray-400 text-sm mt-1">Your favorite hip-hop tracks</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="hiphop">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 3 -->
+                            <a href="playlist.html?playlist_id=13" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://previews.123rf.com/images/paseven/paseven1702/paseven170200132/72364578-banner-for-rock-music-with-electric-guitar-with-fire.jpg" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Top Mix: Rock</h3>
+                                <p class="text-gray-400 text-sm mt-1">Your favorite rock anthems</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="rock">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 4 -->
+                            <a href="playlist.html?playlist_id=14" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://th.bing.com/th/id/OIP.ApQpfkSYBWWeVf0NnbdRgQHaHa?w=154&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Top Mix: Electronic</h3>
+                                <p class="text-gray-400 text-sm mt-1">Your favorite electronic beats</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="electronic">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+
+                            <!-- Playlist Card 5 -->
+                            <a href="playlist.html?playlist_id=15" class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition group relative card">
+                                <div class="relative mb-4">
+                                    <img src="https://th.bing.com/th/id/OIP.EWD2zbBcpf7OVINW5cCf2gHaEK?w=277&h=181&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Playlist" class="w-full rounded-md shadow-lg">
+                                    <button class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 shadow-lg play-btn">
+                                        <i class="fas fa-play text-black"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold">Top Mix: R&B</h3>
+                                <p class="text-gray-400 text-sm mt-1">Your favorite R&B grooves</p>
+                                <button class="absolute top-2 right-2 text-gray-400 hover:text-white add-to-playlist-btn" data-song-id="rnb">
+                                    <i class="fas fa-plus-circle text-xl"></i>
+                                </button>
+                            </a>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Player Bar -->
+    <div class="h-20 bg-gray-900 border-t border-gray-800 flex items-center px-4">
+        <div class="w-full grid grid-cols-3 gap-4">
+            <!-- Song Info -->
+            <div class="flex items-center">
+                <div class="w-14 h-14 bg-gray-800 mr-3 flex-shrink-0">
+                    <img src="https://i.scdn.co/image/ab67616d00001e02ff9ca10b55ce82ae553c8228" alt="Album" class="w-full h-full object-cover" id="currentSongImage">
+                </div>
+                <div>
+                    <div class="text-sm font-medium" id="currentSongTitle">Blinding Lights</div>
+                    <div class="text-xs text-gray-400" id="currentSongArtist">The Weeknd</div>
+                </div>
+                <button class="ml-4 text-gray-400 hover:text-white" id="likeBtn">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <!-- Player Controls -->
+            <div class="flex flex-col items-center justify-center">
+                <div class="flex items-center space-x-6 mb-2">
+                    <button class="text-gray-400 hover:text-white text-lg" id="shuffleBtn">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white text-xl" id="prevBtn">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="bg-white rounded-full w-8 h-8 flex items-center justify-center text-black hover:scale-105 transition" id="playButton">
+                        <i class="fas fa-play" id="playIcon"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white text-xl" id="nextBtn">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white text-lg" id="repeatBtn">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                <div class="w-full flex items-center space-x-2">
+                    <span class="text-xs text-gray-400" id="currentTime">0:00</span>
+                    <input type="range" min="0" max="100" value="30" class="w-full progress-bar" id="progressBar">
+                    <span class="text-xs text-gray-400" id="duration">3:20</span>
+                </div>
+            </div>
+
+            <!-- Volume & Other Controls -->
+            <div class="flex items-center justify-end space-x-3">
+                <button class="text-gray-400 hover:text-white" id="queueBtn">
+                    <i class="fas fa-list-ul"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white" id="deviceBtn">
+                    <i class="fas fa-laptop"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white" id="volumeBtn">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <input type="range" min="0" max="100" value="70" class="w-24 volume-bar" id="volumeBar">
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Playlist Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 modal hidden" id="createPlaylistModal">
+        <div class="bg-gray-800 rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Create Playlist</h2>
+                <button class="text-gray-400 hover:text-white" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mb-4">
+                <label for="playlistName" class="block text-sm font-medium mb-2">Playlist Name</label>
+                <input type="text" id="playlistName" class="w-full bg-gray-700 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="My Awesome Playlist">
+            </div>
+            <div class="mb-4">
+                <label for="playlistDescription" class="block text-sm font-medium mb-2">Description (optional)</label>
+                <textarea id="playlistDescription" class="w-full bg-gray-700 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" rows="2" placeholder="What's your playlist about?"></textarea>
+            </div>
+            <div class="flex justify-end space-x-3">
+                <button class="px-4 py-2 rounded-full border border-gray-500 hover:border-white transition" id="cancelCreateBtn">
+                    Cancel
+                </button>
+                <button class="px-4 py-2 rounded-full bg-green-500 text-black font-bold hover:bg-green-400 transition" id="confirmCreateBtn">
+                    Create
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to Playlist Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 modal hidden" id="addToPlaylistModal">
+        <div class="bg-gray-800 rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Add to Playlist</h2>
+                <button class="text-gray-400 hover:text-white" id="closeAddToModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mb-4">
+                <p class="text-sm mb-2" id="songToAddTitle">Add "Song Title" to:</p>
+                <div class="max-h-60 overflow-y-auto">
+                    <ul id="playlistSelectionList">
+                        <!-- Playlists will be added here dynamically -->
+                    </ul>
+                </div>
+            </div>
+            <div class="flex justify-end">
+                <button class="px-4 py-2 rounded-full border border-gray-500 hover:border-white transition" id="cancelAddToBtn">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- The script.js file will handle all dynamic rendering and refresh logic -->
+</body>
+<script>
+// Fallback: Guarantee profile modal opens
+window.addEventListener('DOMContentLoaded', function() {
+    var btn = document.getElementById('profileBtn');
+    if (btn) {
+        btn.onclick = function() {
+            if (typeof showProfileModal === 'function') showProfileModal();
+        };
+    }
+});
+</script>
+</html>
